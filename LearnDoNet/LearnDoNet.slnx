@@ -1,0 +1,37 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/01-dotnet-11/">
+    <Project Path="src/01-dotnet-11/DotNet11.App/DotNet11.App.csproj" />
+    <Project Path="src/01-dotnet-11/DotNet11.Core/DotNet11.Core.csproj" />
+    <Project Path="src/01-dotnet-11/DotNet11.Tests/DotNet11.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/02-minimal-api/">
+    <Project Path="src/02-minimal-api/Orders.Api/Orders.Api.csproj" />
+    <Project Path="src/02-minimal-api/Orders.Api.Tests/Orders.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/03-dotnet-10/">
+    <Project Path="src/03-dotnet-10/DotNet10.App/DotNet10.App.csproj" />
+    <Project Path="src/03-dotnet-10/DotNet10.Core/DotNet10.Core.csproj" />
+    <Project Path="src/03-dotnet-10/DotNet10.Tests/DotNet10.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/04-dotnet-9/">
+    <Project Path="src/04-dotnet-9/DotNet9.App/DotNet9.App.csproj" />
+    <Project Path="src/04-dotnet-9/DotNet9.Core/DotNet9.Core.csproj" />
+    <Project Path="src/04-dotnet-9/DotNet9.Tests/DotNet9.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/05-dotnet-8/">
+    <Project Path="src/05-dotnet-8/DotNet8.App/DotNet8.App.csproj" />
+    <Project Path="src/05-dotnet-8/DotNet8.Core/DotNet8.Core.csproj" />
+    <Project Path="src/05-dotnet-8/DotNet8.Tests/DotNet8.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/06-dotnet-7/">
+    <Project Path="src/06-dotnet-7/DotNet7.App/DotNet7.App.csproj" />
+    <Project Path="src/06-dotnet-7/DotNet7.Core/DotNet7.Core.csproj" />
+    <Project Path="src/06-dotnet-7/DotNet7.Tests/DotNet7.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/07-dotnet-6/">
+    <Project Path="src/07-dotnet-6/DotNet6.App/DotNet6.App.csproj" />
+    <Project Path="src/07-dotnet-6/DotNet6.Core/DotNet6.Core.csproj" />
+    <Project Path="src/07-dotnet-6/DotNet6.Tests/DotNet6.Tests.csproj" />
+  </Folder>
+</Solution>

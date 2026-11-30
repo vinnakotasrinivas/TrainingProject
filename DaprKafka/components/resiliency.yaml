@@ -1,0 +1,22 @@
+# Applies only to the billing app id. Inventory and notification keep working
+# while billing retries a failed order and then routes it to the dead-letter topic
+# declared on the Billing subscription.
+
+apiVersion: dapr.io/v1alpha1
+kind: Resiliency
+metadata:
+  name: billing-retries
+scopes:
+  - billing
+spec:
+  policies:
+    retries:
+      billingInbound:
+        policy: constant
+        duration: 2s
+        maxRetries: 3
+  targets:
+    components:
+      kafka-pubsub:
+        inbound:
+          retry: billingInbound

@@ -1,0 +1,49 @@
+# Build output
+bin/
+obj/
+out/
+TestResults/
+publish/
+
+# Visual Studio and Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Local brokers, emulators, and downloaded tools
+.tools/
+*.tgz
+
+# Logs written when Kafka runs from a project folder
+*.log
+*.log.*
+
+# Local databases and secrets
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+**/secrets.json
+*.pem
+*.pfx
+*.key
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

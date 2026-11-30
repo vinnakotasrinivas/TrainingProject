@@ -1,0 +1,144 @@
+@Orders.Api_HostAddress = http://localhost:5135
+
+# @name login
+POST {{Orders.Api_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "username": "ada",
+  "password": "Learn-dotnet-1"
+}
+
+###
+
+@token = {{login.response.body.$.token}}
+
+# @name createCustomer
+POST {{Orders.Api_HostAddress}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com"
+}
+
+###
+
+@customerId = {{createCustomer.response.body.$.id}}
+
+# The service stores the email in lowercase. A second insert of the same mailbox is 400.
+POST {{Orders.Api_HostAddress}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "August Ada",
+  "email": "ADA@example.com"
+}
+
+###
+
+GET {{Orders.Api_HostAddress}}/customers/cus-missing
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{Orders.Api_HostAddress}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "sku": "WID-1",
+  "quantity": 2
+}
+
+###
+
+POST {{Orders.Api_HostAddress}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "sku": "",
+  "quantity": 1
+}
+
+###
+
+# Quantity 6 passes annotation checks and fails the Development MaxQuantity of 5.
+POST {{Orders.Api_HostAddress}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "sku": "WID-1",
+  "quantity": 6
+}
+
+###
+
+# An unknown customer is 400 from the service, before a row is inserted.
+POST {{Orders.Api_HostAddress}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "cus-missing",
+  "sku": "WID-1",
+  "quantity": 1
+}
+
+###
+
+# Copy the id from the 201 Location header. A made-up id returns 404.
+GET {{Orders.Api_HostAddress}}/orders/ord-WID-1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Cancel keeps the row. A second cancel of the same id is 400.
+POST {{Orders.Api_HostAddress}}/orders/ord-replace-me/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reason": "customer asked"
+}
+
+###
+
+# A submitted order can ship. A cancelled order cannot. A second ship is 400.
+POST {{Orders.Api_HostAddress}}/orders/ord-replace-me/ship
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "trackingNumber": "1Z999"
+}
+
+###
+
+# A customer with no orders is 200 and items is empty. An unknown customer id is 404.
+GET {{Orders.Api_HostAddress}}/customers/{{customerId}}/orders?page=1&pageSize=1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# sku is trimmed. total counts only that SKU. wid-1 matches WID-1 on this LocalDB.
+GET {{Orders.Api_HostAddress}}/customers/{{customerId}}/orders?sku=wid-1&pageSize=1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# status is one of submitted, cancelled, or shipped. It combines with sku.
+GET {{Orders.Api_HostAddress}}/customers/{{customerId}}/orders?status=shipped
+Authorization: Bearer {{token}}
+Accept: application/json

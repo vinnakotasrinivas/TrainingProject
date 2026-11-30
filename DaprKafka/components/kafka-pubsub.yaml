@@ -1,0 +1,27 @@
+# Dapr loads every YAML file in this folder when you pass --resources-path.
+# metadata.name is the pub/sub name used in C# (Topics.PubSub). It is not the Kafka topic.
+# consumerID is omitted on purpose: Dapr then uses the app id.
+#   inventory and notification are different app ids, so they are different Kafka consumer groups.
+#   Two processes with the same app id share one consumer group and split partitions.
+
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: kafka-pubsub
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+    - name: brokers
+      value: "localhost:9092"
+    - name: authType
+      value: "none"
+    - name: disableTls
+      value: "true"
+    # A brand-new consumer group reads messages already in the topic.
+    # After the first successful handler, Kafka stores the offset and a restart continues from there.
+    - name: initialOffset
+      value: "oldest"
+    # The component default is 1024 bytes, which is smaller than a typical CloudEvent.
+    - name: maxMessageBytes
+      value: "1048576"

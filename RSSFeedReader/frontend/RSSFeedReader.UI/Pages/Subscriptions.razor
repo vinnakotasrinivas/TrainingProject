@@ -1,0 +1,42 @@
+@page "/"
+@inject HttpClient Http
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<form @onsubmit="AddAsync">
+    <label for="feed-address">Feed address</label>
+    <input id="feed-address" @bind="address" />
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+    @foreach (var item in subscriptions)
+    {
+        <li>@item</li>
+    }
+</ul>
+
+@code {
+    private string address = "";
+    private IReadOnlyList<string> subscriptions = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        subscriptions = await Http.GetFromJsonAsync<List<string>>("subscriptions") ?? [];
+    }
+
+    private async Task AddAsync()
+    {
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            return;
+        }
+
+        var response = await Http.PostAsJsonAsync("subscriptions", new { address });
+        response.EnsureSuccessStatusCode();
+        subscriptions = await response.Content.ReadFromJsonAsync<List<string>>() ?? [];
+        address = "";
+    }
+}

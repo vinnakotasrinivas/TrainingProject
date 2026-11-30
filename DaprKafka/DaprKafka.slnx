@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Billing/Billing.csproj" />
+    <Project Path="src/Checkout/Checkout.csproj" />
+    <Project Path="src/Contracts/Contracts.csproj" />
+    <Project Path="src/Inventory/Inventory.csproj" />
+    <Project Path="src/Notification/Notification.csproj" />
+  </Folder>
+</Solution>
